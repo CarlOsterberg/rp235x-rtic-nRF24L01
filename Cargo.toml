@@ -1,12 +1,14 @@
 [package]
 edition = "2024"
-name = "rp235x-project-template"
+name = "rp235x-rtic-nRF24L01"
 version = "0.1.0"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
 cortex-m = "0.7"
+rtic-sync = "1.4.0"
 cortex-m-rt = "0.7"
+heapless = "0.8"
 embedded-hal = { version = "1.0.0" }
 fugit = "0.3"
 defmt = "1"
@@ -72,6 +74,6 @@ opt-level = 0
 #opt-level = 3
 
 [[bin]]
-name = "rp235x-project-template"
+name = "rp235x-rtic-nRF24L01"
 test = false
 bench = false
