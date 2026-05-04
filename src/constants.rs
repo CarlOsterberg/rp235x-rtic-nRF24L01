@@ -2,7 +2,8 @@
 // External high-speed crystal on the pico board is 12Mhz
 pub const EXTERNAL_XTAL_FREQ_HZ: u32 = 12_000_000;
 // nRF24L01 max SPI clock is 10MHz, use 8MHz to be safe
-pub const SPI_FREQ_HZ: u32 = 8_000_000;
+pub const SPI_BAUDRATE: u32 = 8_000_000;
+pub const SPI_PERIPHERAL_CLK: u32 = 125_000_000;
 pub const BAUD_RATE: u32 = 460_800;
 
 pub const UART_READER_CAPACITY: usize = 32;

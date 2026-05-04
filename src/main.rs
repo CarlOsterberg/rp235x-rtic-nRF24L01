@@ -10,7 +10,6 @@ use crate::nrf24l01::*;
 use crate::type_defs::*;
 use defmt_rtt as _;
 use fugit::RateExtU32;
-use heapless::String;
 use panic_probe as _;
 use rp235x_hal::{
     self as hal, Clock,
@@ -60,7 +59,6 @@ mod app {
         msg_q_sender: Sender<'static, u8, MSG_Q_CAPACITY>,
         msg_q_receiver: Receiver<'static, u8, MSG_Q_CAPACITY>,
         uart_tx: UartTx,
-        string: String<64>,
     }
 
     #[init]
@@ -110,8 +108,8 @@ mod app {
         let spi_pin_layout = (tx, rx, sck);
         let spi: Spi = hal::Spi::new(ctx.device.SPI0, spi_pin_layout).init(
             &mut ctx.device.RESETS,
-            125_000_000u32.Hz(),
-            SPI_FREQ_HZ.Hz(),
+            SPI_PERIPHERAL_CLK.Hz(),
+            SPI_BAUDRATE.Hz(),
             MODE_0,
         );
 
@@ -136,8 +134,6 @@ mod app {
 
         nrf_tx::spawn().ok();
 
-        let string: String<64> = String::new();
-
         (
             Shared { nrf24l01 },
             Local {
@@ -146,8 +142,7 @@ mod app {
                 buffer,
                 msg_q_sender,
                 msg_q_receiver,
-                string,
-                uart_tx
+                uart_tx,
             },
         )
     }
@@ -205,7 +200,7 @@ mod app {
                             .write_full_blocking("Transmit failed (MAX_RT)\r\n".as_bytes());
                     }
                 }
-                State::Standby => nrf24l01.init(),
+                State::Standby => {}
             }
         });
     }

@@ -1,7 +1,8 @@
-# Hello world on rp pico 235x
+# Communication between two nRF24L01 on rp pico 235x
 
-This program writes "Hello RTIC UART" over UART on Gpio0/pin1.
-The UART settings are: baud rate 115200, 8 bits, no parity and 1 stop bit.
+This program communicates via SPI with an nRF24L01.
+Numbers sent over UART is transmitted via the rf chip to another
+chip listening to the same address.
 
 ### Installing dependencies
 
